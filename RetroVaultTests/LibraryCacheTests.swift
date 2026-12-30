@@ -2198,8 +2198,8 @@ struct LibraryCacheTests {
 
     #expect(snapshot.games.count == 25_005)
     #expect(snapshot.games.map(\.id) == Array(1...25_005))
-    #expect(requestStats.offsets.sorted() == [0, 10_000, 20_000])
-    #expect(requestStats.limits == [10_000, 10_000, 10_000])
+    #expect(requestStats.offsets.sorted() == Array(stride(from: 0, to: 25_005, by: 1_000)))
+    #expect(requestStats.limits == Array(repeating: 1_000, count: 26))
     #expect(requestStats.maximumConcurrentRequestCount > 1)
     #expect(completedCounts == completedCounts.sorted())
     #expect(completedCounts.last == 25_005)
